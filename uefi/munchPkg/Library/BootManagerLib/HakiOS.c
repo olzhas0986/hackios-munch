@@ -4,13 +4,15 @@
   The payload is an XNUP container (arch/arm64/boot/mkpayload.py of the
   kernel): "XNUP", the size of what follows, then entries of a 16-byte
   name, a 32-bit size, 32 bits of zero and the data, padded to 16 bytes.
-  The shim copies it to HAKIOS_PAYLOAD_BASE; nothing is read from storage.
+  The shim copies it to HAKIOS_PAYLOAD_BASE. Every driver is connected before
+  the loader starts, so that it finds the storage's Block I/O.
 
   SPDX-License-Identifier: BSD-2-Clause-Patent
 **/
 
 #include <Library/BaseLib.h>
 #include <Library/UefiBootServicesTableLib.h>
+#include <Library/UefiBootManagerLib.h>
 #include <Library/UefiLib.h>
 
 #include "HakiOS.h"
@@ -50,6 +52,9 @@ HakiOSStartLoader (VOID)
     }
 
     if (AsciiStrnCmp (Entry->Name, "loader.efi", sizeof (Entry->Name)) == 0) {
+      // The drivers that bind to a controller (UFS's partitions, ...) are only connected on request:
+      // the loader finds no block device without this
+      EfiBootManagerConnectAll ();
       Status = gBS->LoadImage (FALSE, gImageHandle, NULL, (VOID *)(Entry + 1), Entry->Size, &Image);
       if (EFI_ERROR (Status)) {
         Print (L"HakiOS: loader.efi does not load: %r\n", Status);
