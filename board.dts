@@ -31,15 +31,20 @@
 		volume-up-name = "GPIO6 of the PM8150";
 	};
 
-	// The touch controller's wiring, for a feature "touch-...": its reset and its interrupt are from the tree, and the serial engine it is on;
-	// the engine's clocks and votes, the bus's pins and the supplies are yours to fill in
-	// (arch/arm64/boot/dts/_template/board.dts says where each is).
-	// touch {
-		// serial-engine = <0x00990000>;
-		// interrupt = <39>;
-		// reset = <33>;
-		// coordinates = <10800 24000>;
-	// };
+	// FocalTech FT3658U on QUP0 SE4 (SPI, 6 MHz in Linux), from the stock tree and the munch Linux port.
+	// Coordinates are in 1/16 pixel (focaltech,display-coords 0 0 17279 38399).
+	touch {
+		serial-engine = <0x00990000>;   // qupv3_se4_spi: spi@990000
+		clocks = <0x17004 0x17008 0x174cc>; // gcc_qupv3_wrap_0_m_ahb_clk, _s_ahb_clk, gcc_qupv3_wrap0_s4_clk
+		vote-register = <0x52008>;
+		votes = <9 8 6 7 14>;           // tools/qupclocks.py gcc-sm8250.c 0 4
+		bus-pins = <8 9 10 11>;         // qupv3_se4_spi: gpio8..11, function qup4 (MISO MOSI CLK CS)
+		interrupt = <39>;
+		reset = <33>;
+		io-supply = "ldoc1";            // VIO L1C 1.8 V
+		analog-supply = "ldoc10";       // VDD L10C 3.2 V
+		coordinates = <17279 38399>;
+	};
 
 	// The audio DSP, for the feature "adsp": its reserved memory is from the tree; the directory with
 	// this phone's adsp.mdt and its parts is yours to name (arch/arm64/boot/dts/_template/board.dts).
