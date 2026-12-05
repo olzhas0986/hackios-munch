@@ -7,7 +7,7 @@ gConfigurationDescriptor[] = {
   {"NumCpusFuseAddr", 0x5C04C},
   {"EnableShell", 0x1},
   {"EUDEnableAddr", 0x88E2000},
-  {"SecPagePoolCount", 0x800},
+  {"SecPagePoolCount", 0x980},
   {"SharedIMEMBaseAddr", 0x146BF000},
   {"DloadCookieAddr", 0x01FD3000},
   {"DloadCookieValue", 0x10},

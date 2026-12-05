@@ -15,7 +15,7 @@
 ################################################################################
 [Defines]
   PLATFORM_NAME                  = munch
-  PLATFORM_GUID                  = 7F67CDAE-8312-4ECC-B948-D86C870D04D9
+  PLATFORM_GUID                  = 6D2E1A4B-3C59-4F7A-9E0B-8B4A51C70F44
   PLATFORM_VERSION               = 0.1
   DSC_SPECIFICATION              = 0x00010005
   OUTPUT_DIRECTORY               = Build/munchPkg
@@ -51,19 +51,9 @@
   #
   gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemManufacturer|"Xiaomi"
   gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemRetailModel|"munch"
-!if $(DEVICE_MODEL) == 0
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemModel|"POCO F3"
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemRetailSku|"M2012K11AG"
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemBoardModel|"K11AG"
-!elseif $(DEVICE_MODEL) == 1
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemModel|"Redmi K40"
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemRetailSku|"M2012K11AC"
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemBoardModel|"K11AC"
-!elseif $(DEVICE_MODEL) == 2
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemModel|"Mi 11X"
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemRetailSku|"M2012K11AI"
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemBoardModel|"K11AI"
-!endif
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemModel|"POCO F4"
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemRetailSku|"22021211RG"
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemBoardModel|"munch"
 
   #
   # Simple Frame Buffer
@@ -89,7 +79,4 @@
   ConfigurationMapLib|munchPkg/Library/ConfigurationMapLib/ConfigurationMapLib.inf
 
 [Components]
-  #
-  # ACPI Tables
-  #
-  munch/AcpiTables.inf
+  # No ACPI tables: the HakiOS loader gives XNU an Apple device tree.
