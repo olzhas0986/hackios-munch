@@ -31,6 +31,15 @@
 		volume-up-name = "GPIO6 of the PM8150";
 	};
 
+	// The port's own partition, darwin (sda37, made on 2026-12-06 out of the end of arch_root): its GPT entry
+	storage {
+		type-guid = "7c3457ef-0000-11aa-aa11-00306543ecac";
+		unique-guid = "afad1abf-0ec2-474e-abde-366d263fc5c3";
+		first-lba = <26455808>;
+		last-lba = <30650362>;
+		write-first = <2042368>;        // UFS_WRITE_FIRST: past the system image (1104536 blocks)
+	};
+
 	// FocalTech FT3658U on QUP0 SE4 (SPI, 6 MHz in Linux), from the stock tree and the munch Linux port.
 	// Coordinates are in 1/16 pixel (focaltech,display-coords 0 0 17279 38399).
 	touch {
