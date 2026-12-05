@@ -139,11 +139,6 @@
     SECTION RAW = Binaries/munch/RawFiles/Panel_K81_35_02_0b_dualdsi_cphy_lcd_vid.xml
   }
 
-  FILE FREEFORM = 61B56A1A-AC10-11EC-BD91-679AE72869A8 {
-    SECTION UI = "Panel_L81A_42_04_0a_dualdsi_dphy_lcd_vid.xml"
-    SECTION RAW = Binaries/munch/RawFiles/Panel_L81A_42_04_0a_dualdsi_dphy_lcd_vid.xml
-  }
-
   FILE FREEFORM = 8F276EE4-E75E-4C3B-8BCC-C37771E26478 {
     SECTION UI = "Panel_nt36860_wqhd_dsc_cmd.xml"
     SECTION RAW = Binaries/munch/RawFiles/Panel_nt36860_wqhd_dsc_cmd.xml
@@ -169,10 +164,6 @@
     SECTION RAW = Binaries/munch/RawFiles/Panel_L3A_MP_42_02_0a_amoled_dsc_cmd.xml
   }
 
-  FILE FREEFORM = 2AF770ED-4BA4-48C7-8C09-B614383647D3 {
-    SECTION UI = "Panel_J2_MP_42_02_0b_POST_amoled_dsc_cmd.xml"
-    SECTION RAW = Binaries/munch/RawFiles/Panel_J2_MP_42_02_0b_POST_amoled_dsc_cmd.xml
-  }
 !endif
 
   FILE FREEFORM = A1E235DE-E825-4591-9623-C43175811826 {

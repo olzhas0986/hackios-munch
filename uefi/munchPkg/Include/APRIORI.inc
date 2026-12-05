@@ -46,7 +46,6 @@ APRIORI DXE {
 
   INF MdeModulePkg/Universal/Variable/RuntimeDxe/VariableRuntimeDxe.inf
 
-  INF Binaries/munch/QcomPkg/Drivers/FeatureEnablerDxe/FeatureEnablerDxe.inf
   INF Binaries/munch/QcomPkg/Drivers/DDRInfoDxe/DDRInfoDxe.inf
   INF Binaries/munch/QcomPkg/Drivers/SPIDxe/SPIDxe.inf
   INF Binaries/munch/QcomPkg/Drivers/I2CDxe/I2CDxe.inf
@@ -57,9 +56,6 @@ APRIORI DXE {
   INF SiliciumPkg/Drivers/SimpleFbDxe/SimpleFbDxe.inf
 !endif
 
-  INF Binaries/munch/QcomPkg/Drivers/PILProxyDxe/PILProxyDxe.inf
-  INF Binaries/munch/QcomPkg/Drivers/PILDxe/PILDxe.inf
-  INF Binaries/munch/QcomPkg/Drivers/SPSSDxe/SPSSDxe.inf
 !if $(USE_CUSTOM_DISPLAY_DRIVER) == 1
   INF Binaries/munch/QcomPkg/Drivers/CPRDxe/CPRDxe.inf
 !endif

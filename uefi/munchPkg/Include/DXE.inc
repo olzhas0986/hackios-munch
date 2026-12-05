@@ -59,7 +59,6 @@
   INF Binaries/munch/QcomPkg/Drivers/SdccDxe/SdccDxe.inf
   INF Binaries/munch/QcomPkg/Drivers/UFSDxe/UFSDxe.inf
   INF Binaries/munch/QcomPkg/Drivers/TLMMDxe/TLMMDxe.inf
-  INF Binaries/munch/QcomPkg/Drivers/FeatureEnablerDxe/FeatureEnablerDxe.inf
 
 !if $(USE_CUSTOM_DISPLAY_DRIVER) == 1
 	INF Binaries/munch/QcomPkg/Drivers/DisplayDxe/DisplayDxe.inf
@@ -96,7 +95,4 @@
 
   INF MdeModulePkg/Universal/BdsDxe/BdsDxe.inf
 
-  INF Binaries/munch/QcomPkg/Drivers/PILDxe/PILDxe.inf
-  INF Binaries/munch/QcomPkg/Drivers/PILProxyDxe/PILProxyDxe.inf
-  INF Binaries/munch/QcomPkg/Drivers/SPSSDxe/SPSSDxe.inf
   INF Binaries/munch/QcomPkg/Drivers/ShmBridgeDxe/ShmBridgeDxeLA.inf
