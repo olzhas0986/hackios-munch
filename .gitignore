@@ -15,3 +15,5 @@ identity.bin
 /build/
 *.payload
 !/images/**/*.payload
+# Python caches of the build scripts
+__pycache__/
