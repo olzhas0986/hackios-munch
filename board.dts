@@ -65,4 +65,21 @@
 	mic {
 		codec-reset = <32>;
 	};
+
+	// PM8150 RTC_RW (rtc@6000 on SID 0).
+	rtc {
+		peripheral = <0x060>;
+		name = "the PM8150's RTC";
+	};
+
+	// Floors for the three groups (A55 x4, A77 x3, A77 prime). To be checked against the OSM table on the phone.
+	thermal {
+		floor-mhz = <1075 1171 1171>;
+	};
+
+	// Started by the munch U-Boot (EFI), which shows ABL's splash framebuffer as simple-framebuffer at 0x9c000000.
+	// To be confirmed by the loader's "display W x H at ..." line.
+	loader {
+		fb-base = <0x9c000000>;
+	};
 };
