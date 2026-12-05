@@ -1,0 +1,63 @@
+/dts-v1/;
+
+// Xiaomi POCO F4. Started by tools/boards.py new from phone.dts.
+// Every value here is to be checked against the device before it is relied on (Documentation/porting.md).
+/ {
+	name = "munch";                         // what the loader puts in /chosen/darwin-board
+	description = "Xiaomi POCO F4";
+	soc = "sm8250";
+
+	// Nothing yet: a feature is listed once its driver has been seen to work on this board
+	// (Documentation/porting.md goes through them in the order to try).
+	features = <>;
+
+	// The panel: qcom,mdss_dsi_l11r_38_08_0a_dsc_cmd ("xiaomi 38 08 0a cmd mode dsc dsi panel")
+	backlight {
+		type = "dcs";
+		panel-mode = "command";
+		min = <1>;
+		max = <2047>;
+		restore = <536>;
+		bytes = <2>;
+		byte-order = "lsb-first";
+	};
+
+	// The keys on the PMICs, for the feature "buttons-pmic": SPMI slave << 8 | the high byte of the
+	// peripheral's registers.
+	buttons {
+		pon = <0x808>;
+		pon-name = "the PMXPRAIRIE's power-on block";
+		volume-up = <0x0c5>;
+		volume-up-name = "GPIO6 of the PM8150";
+	};
+
+	// The touch controller's wiring, for a feature "touch-...": its reset and its interrupt are from the tree, and the serial engine it is on;
+	// the engine's clocks and votes, the bus's pins and the supplies are yours to fill in
+	// (arch/arm64/boot/dts/_template/board.dts says where each is).
+	// touch {
+		// serial-engine = <0x00990000>;
+		// interrupt = <39>;
+		// reset = <33>;
+		// coordinates = <10800 24000>;
+	// };
+
+	// The audio DSP, for the feature "adsp": its reserved memory is from the tree; the directory with
+	// this phone's adsp.mdt and its parts is yours to name (arch/arm64/boot/dts/_template/board.dts).
+	// adsp {
+		// firmware = "fw-audio-munch";
+		// memory = <0x8bb00000>;
+		// memory-size = <0x02500000>;
+	// };
+
+	// The speaker's amplifiers, for the feature "speaker-aw88261": the sound's four pins are from the tree
+	// (bit clock, frame sync, data in, data out); the bus, the addresses, the interrupts and the pins'
+	// function are yours to fill in (arch/arm64/boot/dts/_template/board.dts says where each is).
+	// speaker {
+		// sound-pins = <133 135 134 137>;
+	// };
+
+	// The microphones' codec, for the feature "mic-wcd938x": its reset pin is from the tree.
+	mic {
+		codec-reset = <32>;
+	};
+};
