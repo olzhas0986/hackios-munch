@@ -7,9 +7,9 @@
 	description = "Xiaomi POCO F4";
 	soc = "sm8250";
 
-	// Nothing yet: a feature is listed once its driver has been seen to work on this board
-	// (Documentation/porting.md goes through them in the order to try).
-	features = <>;
+	// A feature is listed once its driver has been seen to work on this board (Documentation/porting.md goes
+	// through them in the order to try): the keys and the touch screen, both used in iOS on 2026-12-06.
+	features = "buttons-pmic", "touch-ft3658u";
 
 	// The panel: qcom,mdss_dsi_l11r_38_08_0a_dsc_cmd ("xiaomi 38 08 0a cmd mode dsc dsi panel")
 	backlight {
@@ -43,7 +43,7 @@
 		reset = <33>;
 		io-supply = "ldoc1";            // VIO L1C 1.8 V
 		analog-supply = "ldoc10";       // VDD L10C 3.2 V
-		coordinates = <17279 38399>;
+		coordinates = <1079 2399>;      // panel scale: the driver reads 12-bit reports; the vendor tree gives 17279 38399 (x16)
 	};
 
 	// The audio DSP, for the feature "adsp": its reserved memory is from the tree; the directory with
