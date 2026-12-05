@@ -78,5 +78,10 @@
   #
   ConfigurationMapLib|munchPkg/Library/ConfigurationMapLib/ConfigurationMapLib.inf
 
+  #
+  # Boot Manager: starts the HakiOS loader from the payload
+  #
+  PlatformBootManagerLib|munchPkg/Library/BootManagerLib/BootManagerLib.inf
+
 [Components]
   # No ACPI tables: the HakiOS loader gives XNU an Apple device tree.
