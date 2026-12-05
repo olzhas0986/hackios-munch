@@ -77,9 +77,17 @@
 		floor-mhz = <1075 1171 1171>;
 	};
 
-	// Started by the munch U-Boot (EFI), which shows ABL's splash framebuffer as simple-framebuffer at 0x9c000000.
-	// To be confirmed by the loader's "display W x H at ..." line.
+	// ABL's splash framebuffer at 0x9c000000, as both U-Boot and munchPkg's SimpleFbDxe show it; the loader
+	// printed "display 1080x2400 at 0x9c000000" under U-Boot.
 	loader {
 		fb-base = <0x9c000000>;
+	};
+
+	// munchPkg (uefi/), as arch/arm64/boot/mkboot.py packs it: FD_BASE and FD size of its memory map, and the
+	// boot image header ABL takes for it (alioth's Mu-Silicium config says 1).
+	uefi {
+		fd-base = <0x9FC00000>;
+		fd-size = <0x300000>;
+		header-version = <1>;
 	};
 };
