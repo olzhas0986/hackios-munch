@@ -25,8 +25,8 @@
 	// The keys on the PMICs, for the feature "buttons-pmic": SPMI slave << 8 | the high byte of the
 	// peripheral's registers.
 	buttons {
-		pon = <0x808>;
-		pon-name = "the PMXPRAIRIE's power-on block";
+		pon = <0x008>;
+		pon-name = "the PM8150's power-on block (SID 0; the tool took the PMX55 modem PMIC's, SID 8)";
 		volume-up = <0x0c5>;
 		volume-up-name = "GPIO6 of the PM8150";
 	};

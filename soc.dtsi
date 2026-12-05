@@ -26,7 +26,7 @@
 	// The SoC's own pins (TLMM), for the part drivers that drive them: the touch controllers', the speaker
 	// amplifier's, the haptic motor's, the cameras'.
 	pins {
-		tlmm = <0x033c0000>;            // where GPIO 0's registers are; GPIO n's are 0x1000 n further. The pin
+		tlmm = <0x0f100000>;            // vendor pinctrl@f000000 + 0x100000 (the tool took the LPI pins). Where GPIO 0's registers are; GPIO n's are 0x1000 n further. The pin
 		                                // controller's node (qcom,CODENAME-pinctrl): in Linux's trees its reg; in
 		                                // the vendor's, whose reg is the whole 16 MiB block, 0x100000 above it
 	};
@@ -79,6 +79,7 @@
 	// SM6350, SM7225). The node is qcom,cpufreq-epss or qcom,cpufreq-hw (the vendor's qcom,cpufreq-hw-epss or
 	// qcom,cpufreq-hw); tools/boards.py new --dts reads it, the layout with it.
 	cpufreq {
+		block = "osm";                 // Linux qcom-cpufreq-hw: SM8250 uses the OSM layout (the vendor node says -epss)
 		epss = <0x18591000>;            // the first of its "freq-domainN" regs
 		epss-domain-size = <0x1000>;    // their size (at least 0x324 for EPSS, 0x924 for the OSM), and the distance
 		                                // from one to the next unless domains says otherwise
