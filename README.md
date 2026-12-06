@@ -4,10 +4,12 @@
 | --- | --- |
 | Device | Xiaomi POCO F4 |
 | SoC | Snapdragon 870 (sm8250, kona); `soc.dtsi` |
-| State | The loader runs under this package's UEFI and answers over USB (2026-12-05). No Darwin build has run yet. |
+| State | iOS 27.2 runs to the home screen from the phone's own `darwin` partition, with touch, the keys and seven cores (2026-12-06); the GPU draws its first picture (2026-12-06). |
 
-Nothing in the procedure writes to the phone's storage. It is started with `fastboot boot` and runs
-from RAM; a reboot brings Android back. It needs an unlocked bootloader.
+It is started with `fastboot boot` and runs from RAM; a reboot brings Android back. It needs an unlocked
+bootloader. The system's volume is on a partition of its own, `darwin` (16 GB taken from Android's
+`arch_root`), written from Android over adb with `darwin/tools/darwin-write.py`; nothing else on the phone's
+storage is written.
 
 ## State
 
@@ -16,15 +18,17 @@ from RAM; a reboot brings Android back. It needs an unlocked bootloader.
 | UEFI (`uefi/`, Mu-Silicium) | `uefi { }` | Seen on the phone, 2026-12-05: starts `loader.efi` from the payload |
 | Loader: display | `loader { }` | Seen, 2026-12-05: 1080x2400 at `0x9c000000`, platform munch |
 | Loader: USB link | — | Seen, 2026-12-05: `fastboot devices` lists `xnuloader`, `getvar version` answers 0.5 |
-| Boot to the home screen | — | Not tried: no XNU build yet |
-| Touch | `touch { }` (FT3658U) | Values written, not seen |
-| Buttons | `buttons-pmic` / `buttons=1` | Values written, not seen |
+| Boot to the home screen | `root_apfs=ufs_darwin` | Seen, 2026-12-06: iOS 27.2 from `darwin` to SpringBoard, `bootcpu=7 cpus=7` (core 0 is the loader's) |
+| Storage | `ufs=2`, `ufs_write=1` | Seen, 2026-12-06: the kernel's own UFS driver reads `darwin` and writes it, read back the same |
+| Touch | `touch-ft3658u` / `touchscreen=1` | Used in iOS, 2026-12-06: ten contacts |
+| Buttons | `buttons-pmic` / `buttons=1` | Used in iOS, 2026-12-06 |
 | CPU frequency | `cpufreq { }` (OSM) | Values written, not seen |
-| Brightness | `backlight { }` / `backlight=` | Values written, not seen |
-| Temperature | `thermal { }` / `thermal=` | Values written, not seen |
+| Brightness | `backlight { }` / `backlight=1` | Seen, 2026-12-06: DCS through the DSI controller, in iOS |
+| Temperature | `thermal { }` / `thermal=` | Seen, 2026-12-06: read only, not holding the cores back |
 | RTC | `rtc { }` | Values written, not seen |
-| GPU (Adreno 650) | — | No driver yet: to be written for the A650 after Linux msm/a6xx |
-| Sound, Wi-Fi, modem, battery | — | No driver yet |
+| GPU (Adreno 650) | `gpu-a660`, `gpu { }` / `adreno=22` | Seen, 2026-12-06: all 22 steps, a picture drawn by the GPU on the panel; not yet used by iOS |
+| Battery | `battery-uefi` / `battery=1` | Not working: the UEFI's charger drivers report nothing (0 %) |
+| Sound, Wi-Fi, modem | — | No driver yet |
 
 `tools/boards.py status munch` on the main branch lists every feature with what it still needs.
 
