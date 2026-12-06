@@ -8,8 +8,8 @@
 	soc = "sm8250";
 
 	// A feature is listed once its driver has been seen to work on this board (Documentation/porting.md goes
-	// through them in the order to try): the keys and the touch screen, both used in iOS on 2026-12-06.
-	features = "buttons-pmic", "touch-ft3658u";
+	// through them in the order to try): the keys and the touch screen, both used in iOS on 2026-12-06; the GPU drew its first picture the same day.
+	features = "buttons-pmic", "touch-ft3658u", "gpu-a660";
 
 	// The panel: qcom,mdss_dsi_l11r_38_08_0a_dsc_cmd ("xiaomi 38 08 0a cmd mode dsc dsi panel")
 	backlight {
@@ -53,6 +53,25 @@
 		io-supply = "ldoc1";            // VIO L1C 1.8 V
 		analog-supply = "ldoc10";       // VDD L10C 3.2 V
 		coordinates = <1079 2399>;      // panel scale: the driver reads 12-bit reports; the vendor tree gives 17279 38399 (x16)
+	};
+
+	// The GPU: an Adreno 650 (qcom,chipid 0x6050002). Linux's a6xx_catalog.c (chip 0x06050002) and the phone's
+	// kgsl-3d0 node; the speeds are speed bin 0's (qcom,gpu-pwrlevels-0), the levels sm8250.dtsi's gpu_opp_table.
+	gpu {
+		model = "Adreno 650";
+		chip-id = <0x06050002>;
+		firmware = "fw";
+		firmware-prefix = "a650";       // a650_gmu.bin, a650_sqe.fw, a650_zap.mdt and .b02, from /vendor/firmware
+		gmem-kb = <1152>;               // SZ_1M + SZ_128K
+		primitive-fifo = <0x00300200>;
+		hang-cycles = <0x1fffff>;
+		speed-fuse = <0x19b>;           // gpu_speed_bin@419b: bits 5 to 7, in the error-corrected copy
+		gaming-fuse = <0x19b>;          // (no gaming bin on this chip: the same byte, only read)
+		highest-bank-bit = <14>;        // as the driver and Mesa are told for the A660 (UBWC layout)
+		gcc-debug-gpucc = <0x163>;      // gpu_cc_debug_mux in GCC's debug multiplexer (the vendor's debugcc-kona.c)
+		speeds-khz = <305000 400000 490000 525000 587000>;
+		speed-levels = <64 128 192 224 256>;
+		default-speed = <1>;            // the slowest, for the first runs
 	};
 
 	// The audio DSP, for the feature "adsp": its reserved memory is from the tree; the directory with
